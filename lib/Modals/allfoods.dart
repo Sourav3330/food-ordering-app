@@ -1,0 +1,31 @@
+class Allfoods {
+
+  String CategoryId;
+  String Name;
+  String Description;
+  String imageUrl;
+  bool isAvailable;
+  num Price;
+  String restaurantid;
+
+
+  Allfoods({required this.CategoryId,
+    required this.Name,
+    required this.Description,
+    required this.imageUrl,
+    required this.isAvailable,
+    required this.Price,
+    required this.restaurantid
+});
+
+  factory Allfoods.frommap(Map<String,dynamic> data,String docid){
+    return Allfoods(
+        CategoryId: data["categoryId"],
+        Name: data["name"],
+        Description: data["description"],
+        imageUrl: data["imageUrl"],
+        isAvailable: data["isAvailable"],
+        Price: data["price"],
+        restaurantid: data["restaurantId"]);
+  }
+}

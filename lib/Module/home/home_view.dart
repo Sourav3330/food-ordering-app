@@ -1,0 +1,227 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:zommato_user_app/constants/colors.dart';
+import 'home_controller.dart';
+
+class HomeView extends GetView<HomeController> {
+  const HomeView({super.key});
+  //final HomeController Controller = Get.put(HomeController());
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: ColorsApp.BackgroundPrimary,
+      body: GestureDetector(
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 50),
+              Text(
+                "Midnight Cravings",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+              ),
+              SizedBox(height: 20),
+              TextField(
+                controller: controller.searchController,
+                cursorColor: ColorsApp.Primary,
+                decoration: InputDecoration(
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide.none,
+                  ),
+                  prefixIcon: Icon(Icons.search),
+                  suffixIcon: Icon(Icons.menu),
+                  fillColor: ColorsApp.BackgroundSecondary,
+                  filled: true,
+                  hintText: "Search for foods or Restaurant",
+                  hintStyle: TextStyle(color: Colors.grey.shade500),
+                  enabledBorder: ShapedInputBorder(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(15),
+                    ),
+                    borderSide: BorderSide(
+                      color: ColorsApp.BackgroundSecondary,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 10),
+              Text(
+                "Whats on your mind ?",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: ColorsApp.Primary,
+                ),
+              ),
+              SizedBox(height: 10),
+              SizedBox(
+                height: 60,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(
+                    children: [
+                      TextButton(
+                        onPressed: () {
+                          controller.getAllFoods();
+                        },
+                        child: Text(
+                          "All",
+                          style: TextStyle(color: ColorsApp.Primary),
+                        ),
+                      ),
+                      SizedBox(width: 1),
+                      Obx(
+                        () => Expanded(
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: controller.categorylist.length,
+                            itemBuilder: (context, index) {
+                              var data = controller.categorylist[index];
+                              return InkWell(
+                                onTap: () {
+                                  controller.filterCategory(data["categoryid"]);
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                  ),
+                                  child: Container(
+                                    width: 70,
+                                    decoration: ShapeDecoration(
+                                      color: ColorsApp.BackgroundSecondary,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadiusGeometry.circular(15),
+                                      ),
+                                    ),
+                                    child: Center(child: Text(data["name"])),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Obx(
+                  () => ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: controller.allFoods.length,
+                    itemBuilder: (context, index) {
+                      var data = controller.allFoods[index];
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Card(
+                          color: ColorsApp.BackgroundPrimary,
+                          elevation: 10,
+                          child: Row(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(15),
+                                child: Image.network(
+                                  data.imageUrl,
+                                  height: 100,
+                                  width: 100,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Expanded(
+                                child: Padding(
+                                  padding: EdgeInsetsGeometry.only(left: 20),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        data.Name,
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      Text(
+                                        data.Description,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.normal,
+                                          color: ColorsApp.secondary,
+                                        ),
+                                      ),
+
+                                      Row(
+                                        children: [
+                                          Text(
+                                            "₹ ${data.Price}",
+                                            style: TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.normal,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          // SizedBox(width: 180,),
+                                          Spacer(),
+                                          // Obx(()=>
+                                          // controller.Addbutton.value
+                                          //     ? Container(
+                                          //         color: ColorsApp.Primary,
+                                          //         decoration: BoxDecoration(
+                                          //           borderRadius:
+                                          //               BorderRadius.circular(
+                                          //                 30,
+                                          //               ),
+                                          //           color: ColorsApp.Primary,
+                                          //         ),
+                                          //         child: Icon(
+                                          //           Icons.add,
+                                          //           size: 20,
+                                          //         ),
+                                          //       )
+                                          //     : Row(
+                                          //         children: [
+                                          //           TextButton(
+                                          //             onPressed: () {},
+                                          //             child: Icon(
+                                          //               Icons.add_box,
+                                          //             ),
+                                          //           ),
+                                          //           Text("2"),
+                                          //           TextButton(
+                                          //             onPressed: () {},
+                                          //             child: Icon(
+                                          //               Icons.exposure_minus_1,
+                                          //             ),
+                                          //           ),
+                                          //         ],
+                                          //       ),
+                                          // )
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

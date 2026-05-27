@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "464420731133",
+    "project_id": "zommatorestaurant",
+    "storage_bucket": "zommatorestaurant.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464420731133:android:3256cc2366395a1491a694",
+        "android_client_info": {
+          "package_name": "com.example.zommato_restaurant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhWFJ3kA25Buzqs8H5rgVPx_09Sc6aEqU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464420731133:android:164a00f07457192291a694",
+        "android_client_info": {
+          "package_name": "com.example.zommato_user_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhWFJ3kA25Buzqs8H5rgVPx_09Sc6aEqU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
