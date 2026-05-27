@@ -1,3 +1,5 @@
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+
 class Allfoods {
 
   String CategoryId;
@@ -7,7 +9,7 @@ class Allfoods {
   bool isAvailable;
   num Price;
   String restaurantid;
-
+  RxInt quantity = 0.obs;
 
   Allfoods({required this.CategoryId,
     required this.Name,

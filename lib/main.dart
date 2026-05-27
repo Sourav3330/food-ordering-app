@@ -5,11 +5,14 @@ import 'package:zommato_user_app/Module/authentication/signup_view.dart';
 import 'package:zommato_user_app/routes/app_pages.dart';
 import 'package:zommato_user_app/routes/app_routes.dart';
 import 'firebase_options.dart';
+import 'package:get_storage/get_storage.dart';
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
+await GetStorage.init();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
   runApp(const MyApp());
 }
 

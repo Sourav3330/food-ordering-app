@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zommato_user_app/constants/colors.dart';
+import 'package:zommato_user_app/routes/app_routes.dart';
 import 'home_controller.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -53,7 +54,7 @@ class HomeView extends GetView<HomeController> {
                 "Whats on your mind ?",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: ColorsApp.Primary,
+                  color: ColorsApp.secondary,
                 ),
               ),
               SizedBox(height: 10),
@@ -134,8 +135,11 @@ class HomeView extends GetView<HomeController> {
                               ),
                               Expanded(
                                 child: Padding(
-                                  padding: EdgeInsetsGeometry.only(left: 20),
+                                  padding: const EdgeInsetsGeometry.only(
+                                    left: 20,
+                                  ),
                                   child: Column(
+                                    mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
@@ -147,14 +151,17 @@ class HomeView extends GetView<HomeController> {
                                           color: Colors.white,
                                         ),
                                       ),
-                                      Text(
-                                        data.Description,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.normal,
-                                          color: ColorsApp.secondary,
+                                      SizedBox(
+                                        width: double.infinity,
+                                        child: Text(
+                                          data.Description,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.normal,
+                                            color: ColorsApp.secondary,
+                                          ),
                                         ),
                                       ),
 
@@ -170,40 +177,87 @@ class HomeView extends GetView<HomeController> {
                                           ),
                                           // SizedBox(width: 180,),
                                           Spacer(),
-                                          // Obx(()=>
-                                          // controller.Addbutton.value
-                                          //     ? Container(
-                                          //         color: ColorsApp.Primary,
-                                          //         decoration: BoxDecoration(
-                                          //           borderRadius:
-                                          //               BorderRadius.circular(
-                                          //                 30,
-                                          //               ),
-                                          //           color: ColorsApp.Primary,
-                                          //         ),
-                                          //         child: Icon(
-                                          //           Icons.add,
-                                          //           size: 20,
-                                          //         ),
-                                          //       )
-                                          //     : Row(
-                                          //         children: [
-                                          //           TextButton(
-                                          //             onPressed: () {},
-                                          //             child: Icon(
-                                          //               Icons.add_box,
-                                          //             ),
-                                          //           ),
-                                          //           Text("2"),
-                                          //           TextButton(
-                                          //             onPressed: () {},
-                                          //             child: Icon(
-                                          //               Icons.exposure_minus_1,
-                                          //             ),
-                                          //           ),
-                                          //         ],
-                                          //       ),
-                                          // )
+                                          Obx(
+                                            () => data.quantity.value == 0
+                                                ? InkWell(
+                                                    onTap: () {
+                                                      data.quantity.value = 1;
+                                                      controller.updatecart(data);
+                                                    },
+                                                    child: Container(
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              15,
+                                                            ),
+                                                        color: ColorsApp
+                                                            .BackgroundSecondary,
+                                                      ),
+                                                      child:
+                                                          //Text("ADD",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 15),)
+                                                          Icon(
+                                                            Icons.add,
+                                                            size: 25,
+                                                            color: Colors.white,
+                                                          ),
+                                                    ),
+                                                  )
+                                                : Container(
+                                                    padding: const EdgeInsets.symmetric(
+                                                          horizontal: 8,
+                                                          vertical: 4,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            10,
+                                                          ),
+                                                      color: ColorsApp.Primary,
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisSize: MainAxisSize.min,
+                                                      children: [
+                                                        InkWell(
+                                                          onTap: () {
+                                                            if (data.quantity.value > 1) {
+                                                              data.quantity.value--;
+                                                              controller.updatecart(data,);
+                                                            } else {
+                                                              data.quantity.value = 0;
+                                                              controller.updatecart(data);
+                                                            }
+                                                          },
+                                                          child: Icon(
+                                                            Icons.remove,
+                                                          ),
+                                                        ),
+                                                        Padding(
+                                                          padding:
+                                                              EdgeInsetsGeometry.symmetric(
+                                                                horizontal: 15,
+                                                              ),
+                                                          child: Text(
+                                                            data.quantity.value
+                                                                .toString(),
+                                                            style: TextStyle(
+                                                              fontSize: 20,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        InkWell(
+                                                          onTap: () {
+                                                            data.quantity.value++;
+                                                            controller.updatecart(data);
+                                                          },
+                                                          child: Icon(
+                                                            Icons.add,
+                                                            color: Colors.white,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                          ),
                                         ],
                                       ),
                                     ],
@@ -222,6 +276,16 @@ class HomeView extends GetView<HomeController> {
           ),
         ),
       ),
+      floatingActionButton:Obx(()=>
+        controller.cartitems.isEmpty?
+            SizedBox()
+      :FloatingActionButton.extended(onPressed: (){
+        Get.toNamed(AppRoutes.CART);
+    },
+            backgroundColor: ColorsApp.Primary,
+            icon:Icon(Icons.shopping_cart_outlined),
+            label:Text("${controller.cartitems.length} items")),
+    )
     );
   }
 }

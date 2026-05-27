@@ -28,7 +28,7 @@ class NavigationView extends GetView<NavigationController> {
           BottomNavigationBarItem(icon: Icon(Icons.home_filled),label: "home"),
           BottomNavigationBarItem(icon: Icon(Icons.card_travel),label: "orders"),
           BottomNavigationBarItem(icon: Icon(Icons.shopping_cart_outlined),label: "cart"),
-          BottomNavigationBarItem(icon: Icon(Icons.home_filled),label: "profile"),
+          BottomNavigationBarItem(icon: Icon(Icons.person),label: "profile"),
         ]),
       ),
     );

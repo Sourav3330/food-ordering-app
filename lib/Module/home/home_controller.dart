@@ -17,6 +17,7 @@ class HomeController extends GetxController {
   RxInt index = 0.obs;
   RxList<Allfoods> allFoods = <Allfoods>[].obs;
   RxBool Addbutton = true.obs;
+  RxList<Allfoods>cartitems = <Allfoods>[].obs;
 
 
   @override
@@ -73,7 +74,7 @@ class HomeController extends GetxController {
       allFoods.assignAll(result.docs.map((value){
         return Allfoods.frommap(value.data() as Map<String,dynamic>, value.id);
       }).toList());
-      Get.snackbar("sucess","${value} filtered");
+     // Get.snackbar("sucess","${value} filtered");
     }catch(e){
       Get.snackbar("error when filter", e.toString());
     }
@@ -89,5 +90,27 @@ class HomeController extends GetxController {
     }catch(e){
       Get.snackbar("error when filter", e.toString());
     }
+  }
+
+  void updatecart(Allfoods food){
+    if (food.quantity.value>0) {
+      if (!cartitems.contains(food)) {
+        cartitems.add(food);
+      }
+    }
+    else{
+      cartitems.remove(food);
+    }
+      cartitems.refresh();
+    }
+
+
+  double calculatetotalprice(RxList<Allfoods> cartitems){
+    double total = 0;
+    for(var items in cartitems){
+       total += items.Price*items.quantity.value;
+    }
+    return total;
+
   }
 }

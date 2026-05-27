@@ -37,6 +37,8 @@ dependencies:
   get: ^4.7.3
   firebase_auth: ^6.5.1
   cloud_firestore: ^6.4.1
+  git_storage: ^2.1.0
+  get_storage: ^2.1.1
 
 dev_dependencies:
   flutter_test:
