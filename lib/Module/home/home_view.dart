@@ -112,164 +112,189 @@ class HomeView extends GetView<HomeController> {
               ),
               Expanded(
                 child: Obx(
-                  () => ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: controller.allFoods.length,
-                    itemBuilder: (context, index) {
-                      var data = controller.allFoods[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 5),
-                        child: Card(
-                          color: ColorsApp.BackgroundPrimary,
-                          elevation: 10,
-                          child: Row(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(15),
-                                child: Image.network(
-                                  data.imageUrl,
-                                  height: 100,
-                                  width: 100,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsetsGeometry.only(
-                                    left: 20,
-                                  ),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        data.Name,
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        width: double.infinity,
-                                        child: Text(
-                                          data.Description,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.normal,
-                                            color: ColorsApp.secondary,
-                                          ),
-                                        ),
-                                      ),
+                    ()=> ListView.builder(
+                        itemCount: controller.restaurants.length,
+                        itemBuilder: (context,index){
 
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "₹ ${data.Price}",
-                                            style: TextStyle(
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.normal,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                          // SizedBox(width: 180,),
-                                          Spacer(),
-                                          Obx(
-                                            () => data.quantity.value == 0
-                                                ? InkWell(
-                                                    onTap: () {
-                                                      data.quantity.value = 1;
-                                                      controller.updatecart(data);
-                                                    },
-                                                    child: Container(
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              15,
-                                                            ),
-                                                        color: ColorsApp
-                                                            .BackgroundSecondary,
-                                                      ),
-                                                      child:
-                                                          //Text("ADD",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 15),)
-                                                          Icon(
-                                                            Icons.add,
-                                                            size: 25,
-                                                            color: Colors.white,
-                                                          ),
-                                                    ),
-                                                  )
-                                                : Container(
-                                                    padding: const EdgeInsets.symmetric(
-                                                          horizontal: 8,
-                                                          vertical: 4,
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            10,
-                                                          ),
-                                                      color: ColorsApp.Primary,
-                                                    ),
-                                                    child: Row(
-                                                      mainAxisSize: MainAxisSize.min,
-                                                      children: [
-                                                        InkWell(
-                                                          onTap: () {
-                                                            if (data.quantity.value > 1) {
-                                                              data.quantity.value--;
-                                                              controller.updatecart(data,);
-                                                            } else {
-                                                              data.quantity.value = 0;
-                                                              controller.updatecart(data);
-                                                            }
-                                                          },
-                                                          child: Icon(
-                                                            Icons.remove,
-                                                          ),
-                                                        ),
-                                                        Padding(
-                                                          padding:
-                                                              EdgeInsetsGeometry.symmetric(
-                                                                horizontal: 15,
-                                                              ),
-                                                          child: Text(
-                                                            data.quantity.value
-                                                                .toString(),
-                                                            style: TextStyle(
-                                                              fontSize: 20,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        InkWell(
-                                                          onTap: () {
-                                                            data.quantity.value++;
-                                                            controller.updatecart(data);
-                                                          },
-                                                          child: Icon(
-                                                            Icons.add,
-                                                            color: Colors.white,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                          var data = controller.restaurants[index];
+                          return Container(
+                            width: double.infinity,
+                            height:300,
+                            decoration:BoxDecoration(
+                              color: ColorsApp.BackgroundSecondary
+                            ) ,
+                            child: Card(
+                              elevation: 6,
+                              child: Row(
+                                children: [
+                                  Image.network(data.restaurantimage)
+                                ],
                               ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
+                            ),
+                          );
+                        })
+                  // () => ListView.builder(
+                  //   shrinkWrap: true,
+                  //   itemCount: controller.allFoods.length,
+                  //   itemBuilder: (context, index) {
+                  //     var data = controller.allFoods[index];
+                  //     return Padding(
+                  //       padding: const EdgeInsets.symmetric(vertical: 5),
+                  //       child: Card(
+                  //         color: ColorsApp.BackgroundPrimary,
+                  //         elevation: 10,
+                  //         child: Row(
+                  //           children: [
+                  //             ClipRRect(
+                  //               borderRadius: BorderRadius.circular(15),
+                  //               child: Image.network(
+                  //                 data.imageUrl,
+                  //                 height: 100,
+                  //                 width: 100,
+                  //                 fit: BoxFit.cover,
+                  //               ),
+                  //             ),
+                  //             Expanded(
+                  //               child: Padding(
+                  //                 padding: const EdgeInsetsGeometry.only(
+                  //                   left: 20,
+                  //                 ),
+                  //                 child: Column(
+                  //                   mainAxisSize: MainAxisSize.min,
+                  //                   crossAxisAlignment:
+                  //                       CrossAxisAlignment.start,
+                  //                   children: [
+                  //                     Text(
+                  //                       data.Name,
+                  //                       style: TextStyle(
+                  //                         fontSize: 20,
+                  //                         fontWeight: FontWeight.bold,
+                  //                         color: Colors.white,
+                  //                       ),
+                  //                     ),
+                  //                     SizedBox(
+                  //                       width: double.infinity,
+                  //                       child: Text(
+                  //                         data.Description,
+                  //                         maxLines: 2,
+                  //                         overflow: TextOverflow.ellipsis,
+                  //                         style: TextStyle(
+                  //                           fontSize: 11,
+                  //                           fontWeight: FontWeight.normal,
+                  //                           color: ColorsApp.secondary,
+                  //                         ),
+                  //                       ),
+                  //                     ),
+                  //
+                  //                     Row(
+                  //                       children: [
+                  //                         Text(
+                  //                           "₹ ${data.Price}",
+                  //                           style: TextStyle(
+                  //                             fontSize: 15,
+                  //                             fontWeight: FontWeight.normal,
+                  //                             color: Colors.white,
+                  //                           ),
+                  //                         ),
+                  //                         // SizedBox(width: 180,),
+                  //                         Spacer(),
+                  //                         Obx(
+                  //                           () => data.quantity.value == 0
+                  //                               ? InkWell(
+                  //                                   onTap: () {
+                  //                                     data.quantity.value = 1;
+                  //                                     controller.updatecart(data);
+                  //                                     controller.uploadcart(data);
+                  //                                   },
+                  //                                   child: Container(
+                  //                                     decoration: BoxDecoration(
+                  //                                       borderRadius:
+                  //                                           BorderRadius.circular(
+                  //                                             15,
+                  //                                           ),
+                  //                                       color: ColorsApp
+                  //                                           .BackgroundSecondary,
+                  //                                     ),
+                  //                                     child:
+                  //                                         //Text("ADD",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 15),)
+                  //                                         Icon(
+                  //                                           Icons.add,
+                  //                                           size: 25,
+                  //                                           color: Colors.white,
+                  //                                         ),
+                  //                                   ),
+                  //                                 )
+                  //                               : Container(
+                  //                                   padding: const EdgeInsets.symmetric(
+                  //                                         horizontal: 8,
+                  //                                         vertical: 4,
+                  //                                       ),
+                  //                                   decoration: BoxDecoration(
+                  //                                     borderRadius:
+                  //                                         BorderRadius.circular(
+                  //                                           10,
+                  //                                         ),
+                  //                                     color: ColorsApp.Primary,
+                  //                                   ),
+                  //                                   child: Row(
+                  //                                     mainAxisSize: MainAxisSize.min,
+                  //                                     children: [
+                  //                                       InkWell(
+                  //                                         onTap: () {
+                  //                                           if (data.quantity.value > 1) {
+                  //                                             data.quantity.value--;
+                  //                                             controller.updatecart(data);
+                  //                                             controller.uploadcart(data);
+                  //                                           } else {
+                  //                                             data.quantity.value = 0;
+                  //                                             controller.updatecart(data);
+                  //                                             controller.uploadcart(data);
+                  //                                           }
+                  //                                         },
+                  //                                         child: Icon(
+                  //                                           Icons.remove,
+                  //                                         ),
+                  //                                       ),
+                  //                                       Padding(
+                  //                                         padding:
+                  //                                             EdgeInsetsGeometry.symmetric(
+                  //                                               horizontal: 15,
+                  //                                             ),
+                  //                                         child: Text(
+                  //                                           data.quantity.value
+                  //                                               .toString(),
+                  //                                           style: TextStyle(
+                  //                                             fontSize: 20,
+                  //                                           ),
+                  //                                         ),
+                  //                                       ),
+                  //                                       InkWell(
+                  //                                         onTap: () {
+                  //                                           data.quantity.value++;
+                  //                                           controller.updatecart(data);
+                  //                                           controller.uploadcart(data);
+                  //                                         },
+                  //                                         child: Icon(
+                  //                                           Icons.add,
+                  //                                           color: Colors.white,
+                  //                                         ),
+                  //                                       ),
+                  //                                     ],
+                  //                                   ),
+                  //                                 ),
+                  //                         ),
+                  //                       ],
+                  //                     ),
+                  //                   ],
+                  //                 ),
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //     );
+                  //   },
+                  // ),
                 ),
               ),
             ],

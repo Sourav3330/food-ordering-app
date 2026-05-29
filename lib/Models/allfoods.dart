@@ -3,6 +3,7 @@ import 'package:get/get_rx/src/rx_types/rx_types.dart';
 class Allfoods {
 
   String CategoryId;
+  String FoodId;
   String Name;
   String Description;
   String imageUrl;
@@ -12,7 +13,9 @@ class Allfoods {
   RxInt quantity = 0.obs;
 
   Allfoods({required this.CategoryId,
+
     required this.Name,
+    required this.FoodId,
     required this.Description,
     required this.imageUrl,
     required this.isAvailable,
@@ -22,6 +25,7 @@ class Allfoods {
 
   factory Allfoods.frommap(Map<String,dynamic> data,String docid){
     return Allfoods(
+        FoodId: docid,
         CategoryId: data["categoryId"],
         Name: data["name"],
         Description: data["description"],

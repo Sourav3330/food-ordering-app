@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:zommato_user_app/Models/allfoods.dart';
 
 class FirestoreService {
   FirebaseFirestore instance = FirebaseFirestore.instance;
@@ -32,6 +34,9 @@ class FirestoreService {
     var food = instance.collection("FoodItems").snapshots();
     return food;
   }
+  Stream<QuerySnapshot>getallrestaurant(){
+    return instance.collection("Restaurants").snapshots();
+  }
 
   Future<QuerySnapshot> getcategories() async {
     return await instance.collection("Categories").get();
@@ -50,5 +55,24 @@ class FirestoreService {
         .where("name", isGreaterThanOrEqualTo: value)
         .where("name", isLessThanOrEqualTo: value)
         .get();
+  }
+
+  Future<void> uploadcart(Allfoods food) async {
+    String uid = FirebaseAuth.instance.currentUser!.uid;
+    final ref = instance
+        .collection("User")
+        .doc(uid)
+        .collection("cart")
+        .doc(food.FoodId);
+    if (food.quantity.value > 0) {
+      await ref.set({"foodId": food.FoodId, "quantity": food.quantity.value});
+    } else {
+      await ref.delete();
+    }
+  }
+  Stream<QuerySnapshot>getcart(){
+    String  uid = FirebaseAuth.instance.currentUser!.uid;
+    return
+     instance.collection("User").doc(uid).collection("cart").snapshots();
   }
 }
