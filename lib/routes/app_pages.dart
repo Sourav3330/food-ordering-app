@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
+import 'package:zommato_user_app/Module/Restaurant/restaurant_binding.dart';
+import 'package:zommato_user_app/Module/Restaurant/restaurant_view.dart';
 import 'package:zommato_user_app/Module/cart/cart_binding.dart';
 import 'package:zommato_user_app/Module/cart/cart_view.dart';
 import 'package:zommato_user_app/Module/navigation/navigation_binding.dart';
@@ -44,6 +46,11 @@ class AppPages {
       name: AppRoutes.CART,
       page: () => CartView(),
       binding: CartBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.REST,
+      page: () => RestaurantView(),
+      binding: RestaurantBinding(),
     ),
 
   ];

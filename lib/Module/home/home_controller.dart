@@ -28,7 +28,7 @@ class HomeController extends GetxController {
     super.onInit();
     //getAllFoods();
     getrestaurnats();
-    getcategories();
+  gethomecategories();
   }
 
   void changeindex(int i) {
@@ -41,42 +41,74 @@ class HomeController extends GetxController {
       Get.offAllNamed(AppRoutes.SIGNUP);
       //Get.snackbar("logged out","",backgroundColor:Colors.white);
     } catch (e) {
-      Get.snackbar("problem when logout", e.toString());
+      //Get.snackbar("problem when logout", e.toString());
     }
   }
 
-  void getAllFoods() {
-    firestoreobj.getallfoods().listen(
-      (snapshot) {
-        allFoods.value = snapshot.docs.map((data) {
-          return Allfoods.frommap(data.data() as Map<String, dynamic>, data.id);
-        }).toList();
-      },
-      onError: (e) {
-        //Get.snackbar("error when fetch foods", e.toString());
-      },
-    );
-  }
+  // void getAllFoods(String Restaurantid) {
+  //   firestoreobj.getallRestaurantfoods(Restaurantid).listen(
+  //     (snapshot) {
+  //       allFoods.value = snapshot.docs.map((data) {
+  //         return Allfoods.frommap(data.data() as Map<String, dynamic>, data.id);
+  //       }).toList();
+  //     },
+  //     onError: (e) {
+  //       //Get.snackbar("error when fetch foods", e.toString());
+  //     },
+  //   );
+  // }
 
   void getrestaurnats() {
-    var snapshot = firestoreobj.getallrestaurant().listen(
-      (snapshot) {
-        restaurants.value = snapshot.docs.map((value) {
+    try {
+      var snapshot = firestoreobj.getallrestaurant().listen(
+            (snapshot) {
+             // print("Documents found: ${snapshot.docs.length}");
+          restaurants.value = snapshot.docs.map((value) {
+            return Restaurants.frommap(
+              value.data() as Map<String, dynamic>,
+              value.id,
+            );
+          }).toList();
+            //  print("Restaurants list size: ${restaurants.length}");
+
+            },
+        onError: (e) {
+          Get.snackbar("error in fetch restaurant", e.toString());
+          //print("Erorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr");
+
+        },
+      );
+  //Get.snackbar("successful", "fetched restaurants");
+
+    }
+    catch(e){
+     // Get.snackbar("erorr in fetch restaurant", e.toString(),duration: Duration(seconds: 10));
+    }
+  }
+  Future<void>filterRestaurantByCategory(String value) async {
+    try {
+      //final getcategoryid = await firestoreobj.instance.collection("Categories").where("name",isEqualTo: value).get("")
+
+      print("Searching category: $value");
+      QuerySnapshot result = await firestoreobj.FilterRestaurantByCategory(value);
+      print("Restaurants found: ${result.docs.length}");
+      restaurants.assignAll(
+        result.docs.map((value) {
           return Restaurants.frommap(
             value.data() as Map<String, dynamic>,
             value.id,
           );
-        }).toList();
-      },
-      onError: (e) {
-        Get.snackbar("error in fetch restaurant", e.toString());
-      },
-    );
+        }).toList(),
+      );
+      // Get.snackbar("sucess","${value} filtered");
+    } catch (e) {
+       Get.snackbar("error when filter", e.toString());
+    }
   }
 
-  Future<void> getcategories() async {
+  Future<void> gethomecategories() async {
     try {
-      QuerySnapshot result = await firestoreobj.getcategories();
+      QuerySnapshot result = await firestoreobj.gethomecategories();
       categorylist.value = result.docs.map((value) {
         return value.data() as Map<String, dynamic>;
       }).toList();
@@ -86,23 +118,7 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> filterCategory(String value) async {
-    try {
-      //final getcategoryid = await firestoreobj.instance.collection("Categories").where("name",isEqualTo: value).get("")
-      QuerySnapshot result = await firestoreobj.filtercategory(value);
-      allFoods.assignAll(
-        result.docs.map((value) {
-          return Allfoods.frommap(
-            value.data() as Map<String, dynamic>,
-            value.id,
-          );
-        }).toList(),
-      );
-      // Get.snackbar("sucess","${value} filtered");
-    } catch (e) {
-      Get.snackbar("error when filter", e.toString());
-    }
-  }
+
 
   Future<void> Search() async {
     try {
@@ -118,9 +134,9 @@ class HomeController extends GetxController {
           );
         }).toList(),
       );
-      Get.snackbar("sucess", " filtered");
+     // Get.snackbar("sucess", " filtered");
     } catch (e) {
-      Get.snackbar("error when filter", e.toString());
+     // Get.snackbar("error when filter", e.toString());
     }
   }
 
@@ -153,7 +169,7 @@ class HomeController extends GetxController {
     try {
       await firestoreobj.uploadcart(food);
     } catch (e) {
-      Get.snackbar("Error when upload cart", e.toString());
+      //Get.snackbar("Error when upload cart", e.toString());
     }
   }
 }

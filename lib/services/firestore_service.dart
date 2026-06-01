@@ -30,23 +30,37 @@ class FirestoreService {
     }
   }
 
-  Stream<QuerySnapshot> getallfoods() {
-    var food = instance.collection("FoodItems").snapshots();
+  Stream<QuerySnapshot> getallRestaurantfoods(String RestaurantId) {
+    var food = instance.collection("FoodItems").where("restaurantId",isEqualTo: RestaurantId).snapshots();
     return food;
   }
   Stream<QuerySnapshot>getallrestaurant(){
     return instance.collection("Restaurants").snapshots();
   }
 
-  Future<QuerySnapshot> getcategories() async {
+  Future<QuerySnapshot> getcategories(String restaurantId) async {
+    return await instance.collection("Categories").where("restaurantId",isEqualTo: restaurantId).get();
+  }
+
+  Future<QuerySnapshot> gethomecategories() async {
     return await instance.collection("Categories").get();
   }
 
-  Future<QuerySnapshot> filtercategory(String value) async {
-    return await instance
-        .collection("FoodItems")
-        .where("categoryId", isEqualTo: value)
-        .get();
+
+  Future<QuerySnapshot>filterrestaurantfoods(String CateId)async{
+    return
+    await instance.collection("FoodItems").where("categoryId",isEqualTo: CateId).get();
+  }
+
+  Future<QuerySnapshot> FilterRestaurantByCategory(String value) async {
+    QuerySnapshot<Map<String, dynamic>> categorysnapshot =  await instance.collection("Categories")
+        .where("categoryid", isEqualTo: value).get();
+    if (categorysnapshot.docs.isEmpty) {
+      throw Exception("Category not found");
+    }
+    final restaurantid = categorysnapshot.docs.first["restaurantId"];
+
+    return await instance.collection("Restaurants").where("ownerUid",isEqualTo: restaurantid).get();
   }
 
   Future<QuerySnapshot> serachFunction(String value) async {
@@ -56,7 +70,6 @@ class FirestoreService {
         .where("name", isLessThanOrEqualTo: value)
         .get();
   }
-
   Future<void> uploadcart(Allfoods food) async {
     String uid = FirebaseAuth.instance.currentUser!.uid;
     final ref = instance

@@ -21,10 +21,10 @@ class SignupController extends GetxController {
   Future<void> login() async {
     try {
       await authobj.login(email.text, paas.text);
-      Get.snackbar("successful", '');
+     // Get.snackbar("successful", '');
       Get.offAllNamed(AppRoutes.HOME);
     } catch (e) {
-      Get.snackbar("error", e.toString());
+    //  Get.snackbar("error", e.toString());
     }
   }
   Future<void> signup() async {
@@ -35,14 +35,14 @@ class SignupController extends GetxController {
         paas.text,
       );
       String uid = usercredential.user!.uid;
-      Get.snackbar(
+     Get.snackbar(
         "Usercreated",
         '',
         backgroundColor: ColorsApp.Primary,
         duration: Duration(seconds: 1),
       );
       firestoreobj.adduser(uid, UserName.text, email.text,Phone.text,address.text);
-      Get.snackbar("Sucessfull", "user added");
+     // Get.snackbar("Sucessfull", "user added");
       Get.offAllNamed(AppRoutes.HOME);
     } catch (e) {
       print("SIGNUP ERROR: $e");

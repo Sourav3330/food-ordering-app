@@ -6,7 +6,7 @@ class Restaurants {
   String ownername;
   String ownerId;
   String restaurantId;
-  num phone;
+  String phone;
   num ratings;
   String readytime;
   String restaurantimage;
@@ -26,14 +26,14 @@ class Restaurants {
 
   factory Restaurants.frommap(Map<String,dynamic>map,String id){
     return Restaurants(email: map["email"],
-        ownername:map["ownername"],
-        ownerId: map["ownerId"],
-        restaurantId:map ["restaurantId"],
+        ownername:map["ownerName"],
+        ownerId: map["ownerUid"],
+        restaurantId:id,
         phone: map["phone"],
         ratings: map["ratings"],
         readytime:map ["readytime"],
-        restaurantimage: map["restaurantimage"],
-        restuaurantname:map ["restuaurantname"]
+        restaurantimage: map["restaurantImage"],
+        restuaurantname:map ["restaurantName"]
     );
   }
 
