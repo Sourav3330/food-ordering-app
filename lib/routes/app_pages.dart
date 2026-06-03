@@ -6,6 +6,10 @@ import 'package:zommato_user_app/Module/cart/cart_binding.dart';
 import 'package:zommato_user_app/Module/cart/cart_view.dart';
 import 'package:zommato_user_app/Module/navigation/navigation_binding.dart';
 import 'package:zommato_user_app/Module/navigation/navigation_view.dart';
+import 'package:zommato_user_app/Module/profile/Profile_binding.dart';
+import 'package:zommato_user_app/Module/profile/profile_view.dart';
+import 'package:zommato_user_app/Module/profilesetup/profilesetup_binding.dart';
+import 'package:zommato_user_app/Module/profilesetup/profilesetup_view.dart';
 import '../Module/Orders/orders_binding.dart';
 import '../Module/Orders/orders_view.dart';
 import '../Module/authentication/signup_binding.dart';
@@ -51,6 +55,11 @@ class AppPages {
       name: AppRoutes.REST,
       page: () => RestaurantView(),
       binding: RestaurantBinding(),
+    ),
+ GetPage(
+      name: AppRoutes.PROFILE,
+      page: () => ProfilesetupView(),
+      binding: ProfilesetupBinding(),
     ),
 
   ];

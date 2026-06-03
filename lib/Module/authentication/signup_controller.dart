@@ -22,7 +22,16 @@ class SignupController extends GetxController {
     try {
       await authobj.login(email.text, paas.text);
      // Get.snackbar("successful", '');
-      Get.offAllNamed(AppRoutes.HOME);
+
+      String uid = FirebaseAuth.instance.currentUser!.uid;
+      final doc = await firestoreobj.instance.collection("User").doc(uid).get();
+      if(!doc.exists){
+        Get.toNamed(AppRoutes.PROFILE);
+      }
+      else{
+        Get.offAllNamed(AppRoutes.NAVI);
+      }
+     // Get.offAllNamed(AppRoutes.NAVI);
     } catch (e) {
     //  Get.snackbar("error", e.toString());
     }
@@ -43,7 +52,7 @@ class SignupController extends GetxController {
       );
       firestoreobj.adduser(uid, UserName.text, email.text,Phone.text,address.text);
      // Get.snackbar("Sucessfull", "user added");
-      Get.offAllNamed(AppRoutes.HOME);
+      Get.offAllNamed(AppRoutes.NAVI);
     } catch (e) {
       print("SIGNUP ERROR: $e");
       Get.snackbar("Error", "problem when signup");
@@ -56,7 +65,7 @@ class SignupController extends GetxController {
     try {
        await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: email.text, password: paas.text);
-      Get.offAllNamed(AppRoutes.HOME);
+      Get.offAllNamed(AppRoutes.NAVI);
     }
     catch(e){
       Get.snackbar("error in signup", e.toString());

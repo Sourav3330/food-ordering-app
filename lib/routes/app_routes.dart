@@ -8,5 +8,6 @@ class AppRoutes {
   static const CART = "/cart";
   static const PROFILE = "/profile";
   static const REST = "/restaurant";
+  static const PROFILESETUP = "/profilesetup";
 
 }

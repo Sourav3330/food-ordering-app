@@ -4,6 +4,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:zommato_user_app/Models/allfoods.dart';
+import 'package:zommato_user_app/Models/cartmodel.dart';
 
 class FirestoreService {
   FirebaseFirestore instance = FirebaseFirestore.instance;
@@ -70,6 +71,7 @@ class FirestoreService {
         .where("name", isLessThanOrEqualTo: value)
         .get();
   }
+
   Future<void> uploadcart(Allfoods food) async {
     String uid = FirebaseAuth.instance.currentUser!.uid;
     final ref = instance
@@ -78,11 +80,43 @@ class FirestoreService {
         .collection("cart")
         .doc(food.FoodId);
     if (food.quantity.value > 0) {
-      await ref.set({"foodId": food.FoodId, "quantity": food.quantity.value});
+      await ref.set({
+        "foodId": food.FoodId,
+        "foodname":food.Name,
+        "price":food.Price,
+        "imageUrl":food.imageUrl,
+        "restaurantId":food.restaurantid,
+        "quantity": food.quantity.value,
+        "description":food.Description
+      });
     } else {
+
       await ref.delete();
     }
   }
+  Future<void> uploadcartfromcart(Cartmodel food) async {
+    String uid = FirebaseAuth.instance.currentUser!.uid;
+    final ref = instance
+        .collection("User")
+        .doc(uid)
+        .collection("cart")
+        .doc(food.foodId);
+    if (food.quantity > 0) {
+      await ref.set({
+        "foodId": food.foodId,
+        "foodname":food.foodname,
+        "price":food.price,
+        "imageUrl":food.imageUrl,
+        "restaurantId":food.restaurantId,
+        "quantity": food.quantity,
+        "description":food.Description
+      });
+    } else {
+
+      await ref.delete();
+    }
+  }
+
   Stream<QuerySnapshot>getcart(){
     String  uid = FirebaseAuth.instance.currentUser!.uid;
     return

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -34,7 +35,19 @@ class HomeView extends GetView<HomeController> {
                     borderSide: BorderSide.none,
                   ),
                   prefixIcon: Icon(Icons.search),
-                  suffixIcon: Icon(Icons.menu),
+                  suffixIcon: InkWell(
+                      onTap: (){
+                        final user = FirebaseAuth.instance.currentUser;
+                        if (user != null){
+                          String id = user.uid;
+                          print("current user id is  = ${id}");
+                        }
+                        else{
+                          print("user not found or logged in");
+                        }
+
+                      },
+                      child: Icon(Icons.menu)),
                   fillColor: ColorsApp.BackgroundSecondary,
                   filled: true,
                   hintText: "Search for foods or Restaurant",
@@ -66,7 +79,8 @@ class HomeView extends GetView<HomeController> {
                     children: [
                       TextButton(
                         onPressed: () {
-                        controller.getrestaurnats();
+                          controller.getrestaurnats();
+                          controller.selectedcategory.value = '';
                         },
                         child: Text(
                           "All",
@@ -74,17 +88,25 @@ class HomeView extends GetView<HomeController> {
                         ),
                       ),
                       SizedBox(width: 1),
-                      Obx(
-                        () => Expanded(
-                          child: ListView.builder(
+
+                      Expanded(
+                        child: Obx(() {
+                          return ListView.builder(
                             scrollDirection: Axis.horizontal,
                             itemCount: controller.categorylist.length,
                             itemBuilder: (context, index) {
+                              print(
+                                "Index: $index, Selected: ${controller.selectedcategory.value}",
+                              );
                               var data = controller.categorylist[index];
                               return InkWell(
                                 onTap: () {
-                                  controller.filterRestaurantByCategory(data["categoryid"]);
+                                  controller.filterRestaurantByCategory(data["categoryid"],
+                                  );
+                                  controller.selectedcategory.value = data["categoryid"];
+                                  print("SELECTED CATEGORY: ${controller.selectedcategory.value}");
                                 },
+
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 5,
@@ -92,7 +114,11 @@ class HomeView extends GetView<HomeController> {
                                   child: Container(
                                     width: 70,
                                     decoration: ShapeDecoration(
-                                      color: ColorsApp.BackgroundSecondary,
+                                      color:
+                                          controller.selectedcategory.value ==
+                                              data["categoryid"]
+                                          ? ColorsApp.Primary
+                                          : ColorsApp.BackgroundSecondary,
                                       shape: RoundedRectangleBorder(
                                         borderRadius:
                                             BorderRadiusGeometry.circular(15),
@@ -103,8 +129,8 @@ class HomeView extends GetView<HomeController> {
                                 ),
                               );
                             },
-                          ),
-                        ),
+                          );
+                        }),
                       ),
                     ],
                   ),
@@ -118,7 +144,8 @@ class HomeView extends GetView<HomeController> {
                   fontSize: 20,
                 ),
               ),
-             // SizedBox(height: 10),
+              // SizedBox(height: 10),
+             controller.isLoading.value ==true?Center(child: CircularProgressIndicator()):
               Expanded(
                 child: Obx(
                   () => ListView.builder(
@@ -127,132 +154,142 @@ class HomeView extends GetView<HomeController> {
                     itemBuilder: (context, index) {
                       var data = controller.restaurants[index];
                       return InkWell(
-                          onTap: (){
-                            Get.toNamed(AppRoutes.REST,arguments: {"restaurantId":data.restaurantId});
-                          },
-                          child: Container(
-                        width: double.infinity,
-                        height: 120,
-                        decoration: BoxDecoration(
-                          //color: ColorsApp.BackgroundSecondary,
-                        ),
-                        child: Card(
-                          color: ColorsApp.BackgroundSecondary,
-                          elevation: 6,
-                          child: SizedBox(
-                            child:
-                                //Text(
-                                //   "dataImage.network(data.restaurantimage,height:120,width:120,",
-                                // ),
-                                Padding(
-                                  padding: const EdgeInsets.all(15),
-                                  child: Row(
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(15),
-                                        child: Image.network(
-                                          data.restaurantimage,
-                                          height: 120,
-                                          width: 120,
-                                          fit: BoxFit.cover,
+                        onTap: () {
+                          Get.toNamed(
+                            AppRoutes.REST,
+                            arguments: {"restaurantId": data.restaurantId},
+                          );
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            //color: ColorsApp.BackgroundSecondary,
+                          ),
+                          child: Card(
+                            color: ColorsApp.BackgroundSecondary,
+                            elevation: 6,
+                            child: SizedBox(
+                              child:
+                                  //Text(
+                                  //   "dataImage.network(data.restaurantimage,height:120,width:120,",
+                                  // ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(15),
+                                    child: Row(
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            15,
+                                          ),
+                                          child: Image.network(
+                                            data.restaurantimage,
+                                            height: 120,
+                                            width: 120,
+                                            fit: BoxFit.cover,
+                                          ),
                                         ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          left: 15,
-                                        ),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                left: 0,
-                                              ),
-                                              child: Text(
-                                                data.restuaurantname,
-                                                style: TextStyle(
-                                                  fontSize: 19,
-                                                  fontWeight: FontWeight.w900,
-                                                  color: Colors.white,
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 15,
+                                          ),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                  left: 0,
+                                                ),
+                                                child: Text(
+                                                  data.restuaurantname,
+                                                  style: TextStyle(
+                                                    fontSize: 19,
+                                                    fontWeight: FontWeight.w900,
+                                                    color: Colors.white,
+                                                  ),
                                                 ),
                                               ),
+                                              SizedBox(
+                                                height: 20,
+                                                child: Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons.timer_outlined,
+                                                      color: ColorsApp.Primary,
+                                                      size: 13,
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                            left: 8.0,
+                                                          ),
+                                                      child: Text(
+                                                        data.readytime,
+                                                        style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.w300,
+                                                          fontSize: 13,
+                                                          color: ColorsApp
+                                                              .secondary,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Text(
+                                                "7 km",
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: ColorsApp.secondary,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Spacer(),
+                                        Align(
+                                          alignment: Alignment.bottomRight,
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: ColorsApp.Primary,
+                                              borderRadius:
+                                                  BorderRadius.circular(30),
                                             ),
-                                            SizedBox(
-                                              height: 20,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 8,
+                                                right: 8,
+                                                top: 4,
+                                                bottom: 4,
+                                              ),
                                               child: Row(
                                                 children: [
-                                                  Icon(
-                                                    Icons.timer_outlined,
-                                                    color: ColorsApp.Primary,
-                                                    size: 13,
-                                                  ),
+                                                  Icon(Icons.star, size: 14),
                                                   Padding(
                                                     padding:
                                                         const EdgeInsets.only(
                                                           left: 8.0,
                                                         ),
                                                     child: Text(
-                                                      data.readytime,
-                                                      style: TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.w300,
-                                                        fontSize: 13,
-                                                        color:
-                                                            ColorsApp.secondary,
-                                                      ),
+                                                      data.ratings.toString(),
                                                     ),
                                                   ),
                                                 ],
                                               ),
                                             ),
-                                            Text(
-                                              "7 km",
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                color: ColorsApp.secondary,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Spacer(),
-                                      Align(
-                                        alignment: Alignment.bottomRight,
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            color: ColorsApp.Primary,
-                                            borderRadius: BorderRadius.circular(
-                                              30,
-                                            ),
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                              left: 8,
-                                              right: 8,
-                                              top: 4,
-                                              bottom: 4,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Icon(Icons.star,size: 14,),
-                                                Padding(
-                                                  padding: const EdgeInsets.only(left: 8.0),
-                                                  child: Text(data.ratings.toString()),
-                                                ),
-                                              ],
-                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
+                            ),
                           ),
                         ),
-                      ));
+                      );
                     },
                   ),
                   // () => ListView.builder(

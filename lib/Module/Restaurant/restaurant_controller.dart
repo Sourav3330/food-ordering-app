@@ -141,16 +141,7 @@ class RestaurantController extends GetxController {
     }
   }
 
-  void updatecart(Allfoods food) {
-    if (food.quantity.value > 0) {
-      if (!cartitems.contains(food)) {
-        cartitems.add(food);
-      }
-    } else {
-      cartitems.remove(food);
-    }
-    cartitems.refresh();
-  }
+
 
   double calculatetotalprice(RxList<Allfoods> cartitems) {
     double total = 0;
@@ -164,6 +155,17 @@ class RestaurantController extends GetxController {
     return cartitems.map((item) {
       return {"FoodId": item.FoodId, "quantity": item.quantity.value};
     }).toList();
+  }
+
+  void updatecart(Allfoods food) {
+    if (food.quantity.value > 0) {
+      if (!cartitems.contains(food)) {
+        cartitems.add(food);
+      }
+    } else {
+      cartitems.remove(food);
+    }
+    cartitems.refresh();
   }
 
   Future<void> uploadcart(Allfoods food) async {

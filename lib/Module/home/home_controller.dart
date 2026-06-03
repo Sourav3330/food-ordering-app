@@ -22,6 +22,8 @@ class HomeController extends GetxController {
   RxBool Addbutton = true.obs;
   RxList<Allfoods> cartitems = <Allfoods>[].obs;
   RxList<Restaurants> restaurants = <Restaurants>[].obs;
+  RxString selectedcategory = "".obs;
+  RxBool isLoading = false.obs;
 
   @override
   void onInit() {
@@ -87,8 +89,8 @@ class HomeController extends GetxController {
   }
   Future<void>filterRestaurantByCategory(String value) async {
     try {
+      isLoading.value = true;
       //final getcategoryid = await firestoreobj.instance.collection("Categories").where("name",isEqualTo: value).get("")
-
       print("Searching category: $value");
       QuerySnapshot result = await firestoreobj.FilterRestaurantByCategory(value);
       print("Restaurants found: ${result.docs.length}");
@@ -103,6 +105,9 @@ class HomeController extends GetxController {
       // Get.snackbar("sucess","${value} filtered");
     } catch (e) {
        Get.snackbar("error when filter", e.toString());
+    }
+    finally{
+      isLoading.value = false;
     }
   }
 
