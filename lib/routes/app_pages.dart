@@ -18,7 +18,6 @@ import '../Module/home/home_binding.dart';
 import '../Module/home/home_view.dart';
 import 'app_routes.dart';
 
-
 class AppPages {
   static final routes = [
     GetPage(
@@ -36,15 +35,11 @@ class AppPages {
       page: () => OrdersView(),
       binding: OrdersBinding(),
     ),
- GetPage(
+    GetPage(
       name: AppRoutes.NAVI,
       page: () => NavigationView(),
       binding: NavigationBinding(),
-    ),
-    GetPage(
-      name: AppRoutes.ORDER,
-      page: () => OrdersView(),
-      binding: OrdersBinding(),
+
     ),
     GetPage(
       name: AppRoutes.CART,
@@ -55,12 +50,12 @@ class AppPages {
       name: AppRoutes.REST,
       page: () => RestaurantView(),
       binding: RestaurantBinding(),
+
     ),
- GetPage(
+    GetPage(
       name: AppRoutes.PROFILE,
       page: () => ProfilesetupView(),
       binding: ProfilesetupBinding(),
     ),
-
   ];
 }

@@ -29,7 +29,6 @@ class CartController extends GetxController {
     super.onInit();
     getaddress();
     listenCart();
-    print("CART USING NAV cart ==============================================================================================================================: ${nav.hashCode}");
   }
 
   Future<void>placeorder()async{
@@ -44,14 +43,15 @@ class CartController extends GetxController {
             phonenumber, cartitems.first.restaurantId, totalamount.value,
             cartitems.length, address.value,cartitems,username);
         Get.snackbar("Order Placed", "ThankYou");
-        //cartitems.clear();
+        cartitems.clear();
         totalamount.value = 0;
         //deletecartfromfirestore();
+        Get.toNamed(AppRoutes.NAVI);
       }
       else{
         Get.snackbar("Cart is empty", "Please add items");
       }
-      Get.toNamed(AppRoutes.NAVI);
+
 
     }
     catch(e){

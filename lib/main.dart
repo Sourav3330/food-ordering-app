@@ -26,6 +26,7 @@ class MyApp extends StatelessWidget {
     final user =  FirebaseAuth.instance.currentUser;
 
     return GetMaterialApp(
+      defaultTransition: Transition.cupertino,transitionDuration: Duration(milliseconds: 500),
         theme: ThemeData.light(),
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.dark,
