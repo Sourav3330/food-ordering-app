@@ -39,6 +39,7 @@ dependencies:
   cloud_firestore: ^6.4.1
   git_storage: ^2.1.0
   get_storage: ^2.1.1
+  app_settings: ^7.0.0
 
 
 dev_dependencies:

@@ -103,8 +103,10 @@ class HomeView extends GetView<HomeController> {
                                 onTap: () {
                                   controller.filterRestaurantByCategory(data["categoryid"],
                                   );
-                                  controller.selectedcategory.value = data["categoryid"];
-                                  print("SELECTED CATEGORY: ${controller.selectedcategory.value}");
+                                  controller.selectedcategory.value = data["name"];
+                                  print("SELECTED CATEGORY====================: ${controller.selectedcategory.value}");
+                                  print("SELECTED CATEGORY====================: ${data["name"]}");
+                                  print("SELECTED CATEGORY====================: ${data["name"]==controller.selectedcategory.value}");
                                 },
 
                                 child: Padding(
@@ -113,18 +115,16 @@ class HomeView extends GetView<HomeController> {
                                   ),
                                   child: Container(
                                     width: 70,
-                                    decoration: ShapeDecoration(
+                                    decoration: BoxDecoration(
                                       color:
                                           controller.selectedcategory.value ==
-                                              data["categoryid"]
+                                              data["name"]
                                           ? ColorsApp.Primary
                                           : ColorsApp.BackgroundSecondary,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadiusGeometry.circular(15),
-                                      ),
+                                      borderRadius: BorderRadius.circular(15),
+                                     // shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(15),),
                                     ),
-                                    child: Center(child: Text(data["name"])),
+                                    child: Center(child: Text(data["name"],)),
                                   ),
                                 ),
                               );

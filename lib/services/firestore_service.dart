@@ -22,7 +22,7 @@ class FirestoreService {
         "uid": uid,
         "user_name": name,
         "email": email,
-        "ph_no.": phone,
+        "ph_no": phone,
         "Address": address,
       });
       Get.snackbar("user added to db", "");
@@ -122,4 +122,52 @@ class FirestoreService {
     return
      instance.collection("User").doc(uid).collection("cart").snapshots();
   }
+  Future<DocumentSnapshot>getaddress()async{
+    String uid = FirebaseAuth.instance.currentUser!.uid;
+    return
+      await instance.collection("User").doc(uid).get();
+  }
+
+  Future<DocumentSnapshot>getestimatetime(String ResId)async{
+    return await instance.collection("Restaurants").doc(ResId).get();
+  }
+
+
+  Future <void>addorder(String userPhone,String restaurantId,double totalAmount,int itemCount,String deliveryAddress,List<Cartmodel>cartItems,String username)async{
+    String uid = FirebaseAuth.instance.currentUser!.uid;
+    DocumentReference ref =  instance.collection("orders").doc();
+   await ref.set({
+      "orderId":ref.id,
+      "userId":uid,
+      'userPhone':userPhone,
+      "restaurantId":restaurantId,
+      'totalAmount':totalAmount,
+      'itemCount':itemCount,
+      "status":"pending",
+      "createdAt":Timestamp.now(),
+      "deliveryAddress":deliveryAddress,
+     "user_name":username,
+    });
+
+    for(var item in cartItems) {
+    await ref.collection("items").doc(item.foodId).set({
+        'foodId':item.foodId,
+        'foodName':item.foodname,
+        'price':item.price,
+        'quantity':item.quantity,
+        'restaurantId':item.restaurantId,
+        'imgUrl':item.imageUrl,
+        "description":item.Description,
+      });
+    }
+  }
+
+Future<void>deletecartfromfirestore()async{
+  String uid = FirebaseAuth.instance.currentUser!.uid;
+    QuerySnapshot snapshot = await instance.collection("User").doc(uid).collection('cart').get();
+    for (var docs in snapshot.docs){
+      await docs.reference.delete();
+    }
+
+}
 }

@@ -186,6 +186,7 @@ class SignupView extends GetView<SignupController> {
                                       controller.login();
                                     }
                                   },
+                                  isloading: controller.loginloading.value,
                                 ),
                               ),
                             ),
@@ -525,6 +526,7 @@ class SignupView extends GetView<SignupController> {
                                         controller.signup();
                                       }
                                     },
+                                    isloading: controller.signuploading.value,
                                   ),
                                 ),
                               ),

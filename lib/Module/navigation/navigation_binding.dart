@@ -8,6 +8,7 @@ import 'package:zommato_user_app/Module/profile/profile_controller.dart';
 class NavigationBinding extends Bindings{
   @override
   void dependencies() {
+    //Get.put(NavigationController(), permanent: true);
     Get.lazyPut<NavigationController>(()=>NavigationController());
     Get.lazyPut<OrdersController>(()=>OrdersController());
     Get.lazyPut<ProfileController>(()=>ProfileController());
